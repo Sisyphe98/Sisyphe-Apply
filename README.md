@@ -49,6 +49,12 @@ Sisyphe Apply 把固定流程自动化，但**保留最后一道人工闸门**�
 
 ## 快速开始
 
+### 方式零：Windows 便携版（免安装 Node.js）
+
+下载 [Sisyphe-Apply-portable-win64.zip](https://github.com/Sisyphe98/Sisyphe-Apply/releases/download/v0.1.0/Sisyphe-Apply-portable-win64.zip)，解压后双击 `Sisyphe-Apply.exe`。浏览器会自动打开 http://localhost:3000；关闭命令行窗口即可停止。
+
+> 首次运行若提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”（exe 未做代码签名，属正常提示）。
+
 ### 方式一：Windows 一键启动
 
 1. 安装 [Node.js](https://nodejs.org/)（≥ 20）
