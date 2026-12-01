@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #1f2328;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .wf-input {
+    @apply w-full rounded-[2px] border border-black bg-[#d9d9d9] px-3 py-2 text-sm text-ink outline-none transition-colors focus:bg-white;
+  }
+  .wf-btn {
+    @apply rounded-[2px] border border-black bg-white px-4 py-1.5 text-sm text-ink transition-colors hover:bg-gray-100;
+  }
+}

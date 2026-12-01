@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.npm-cache/
+ui-*.png
+data/config.json
+data/uploads/
+.env
+.DS_Store
+*.log
