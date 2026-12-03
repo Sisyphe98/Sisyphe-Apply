@@ -247,7 +247,7 @@ export default function Prototype() {
             setInternshipDuration(p.extra.internshipDuration || '')
             setEarliestStart(p.extra.earliestStart || '')
           }
-          setScreen(2)
+          setScreen(3)
         }
       })
       .catch(() => {})
@@ -258,7 +258,7 @@ export default function Prototype() {
     const file = fileRef.current?.files?.[0]
     if (!file) {
       if (resumeId) {
-        setScreen(4)
+        setScreen(2)
         return
       }
       return setError('请先上传简历 PDF')
@@ -278,7 +278,7 @@ export default function Prototype() {
         )
       }
       setResumeId(data.resumeId)
-      setScreen(4)
+      setScreen(2)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -304,7 +304,7 @@ export default function Prototype() {
       })
       const data = await r.json()
       if (!r.ok) throw new Error(data.error || '生成失败')
-      setScreen(3)
+      setScreen(4)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -326,7 +326,7 @@ export default function Prototype() {
       })
       setHasSavedAuth(true)
     } catch {}
-    setScreen(2)
+    setScreen(3)
   }
 
   if (booting) {
@@ -417,7 +417,7 @@ export default function Prototype() {
           </Shell>
         )}
 
-        {screen === 4 && (
+        {screen === 2 && (
           <Shell active="settings">
             <Label x={475} y={218} w={335} h={80}>
               毕业年份
@@ -448,7 +448,7 @@ export default function Prototype() {
           </Shell>
         )}
 
-        {screen === 2 && (
+        {screen === 3 && (
           <Shell active="newApply" settings={() => setScreen(1)}>
             <Label x={727} y={172} w={335} h={82}>
               实习jd粘贴
@@ -490,7 +490,7 @@ export default function Prototype() {
           </Shell>
         )}
 
-        {screen === 3 && (
+        {screen === 4 && (
           <Shell active="newApply" settings={() => setScreen(1)}>
             <Label x={407} y={468} w={1000} h={82}>
               编辑完成，请至邮箱草稿箱查看！
@@ -503,7 +503,7 @@ export default function Prototype() {
               onClick={() => {
                 setJd('')
                 setError('')
-                setScreen(2)
+                setScreen(3)
               }}
             >
               新建投递
