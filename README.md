@@ -62,6 +62,8 @@ Sisyphe Apply 把固定流程自动化，但**保留最后一道人工闸门**�
 
 > macOS 首次运行若提示“无法验证开发者”：右键 `start.command` → 打开 → 打开；或在终端运行 `chmod +x node start.command && ./start.command`；仍被拦截时到「系统设置 → 隐私与安全性 → 仍要打开」，或运行 `xattr -dr com.apple.quarantine "Sisyphe Apply"`。
 
+> 若提示“没有正确的访问权限”：在终端运行 `bash start.command`，或 `chmod +x node start.command && ./start.command`。
+
 > Windows 首次运行若提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”（exe 未做代码签名，属正常提示）。
 
 ### 方式一：Windows 一键启动
