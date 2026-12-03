@@ -49,11 +49,20 @@ Sisyphe Apply 把固定流程自动化，但**保留最后一道人工闸门**�
 
 ## 快速开始
 
-### 方式零：Windows 便携版（免安装 Node.js）
+### 方式零：Windows / macOS 便携版（免安装 Node.js）
 
+**Windows**  
 下载 [Sisyphe-Apply-portable-win64.zip](https://github.com/Sisyphe98/Sisyphe-Apply/releases/download/v0.1.0/Sisyphe-Apply-portable-win64.zip)，解压后双击 `Sisyphe-Apply.exe`。浏览器会自动打开 http://localhost:3000；关闭命令行窗口即可停止。
 
-> 首次运行若提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”（exe 未做代码签名，属正常提示）。
+**macOS（Apple Silicon / M1–M4）**  
+下载 [Sisyphe-Apply-macOS-arm64.zip](https://github.com/Sisyphe98/Sisyphe-Apply/releases/download/v0.1.0/Sisyphe-Apply-macOS-arm64.zip)，解压后双击 `start.command`。浏览器会自动打开 http://localhost:3000；关闭终端窗口即可停止。
+
+**macOS（Intel）**  
+下载 [Sisyphe-Apply-macOS-x64.zip](https://github.com/Sisyphe98/Sisyphe-Apply/releases/download/v0.1.0/Sisyphe-Apply-macOS-x64.zip)，解压后双击 `start.command`。
+
+> macOS 首次运行若提示“无法验证开发者”：右键 `start.command` → 打开 → 打开；或在终端运行 `chmod +x node start.command && ./start.command`；仍被拦截时到「系统设置 → 隐私与安全性 → 仍要打开」，或运行 `xattr -dr com.apple.quarantine "Sisyphe Apply"`。
+
+> Windows 首次运行若提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”（exe 未做代码签名，属正常提示）。
 
 ### 方式一：Windows 一键启动
 
