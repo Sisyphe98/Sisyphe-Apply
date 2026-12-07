@@ -15,7 +15,7 @@ const SYSTEM = `你是一名资深的中文求职邮件写作助手。请根据�
 5. 结尾表达期待面试，并附上姓名、电话、邮箱；署名用简历中的姓名。
 6. 语言正式、真诚、有细节，总字数 450-600 字，不超过 600 字；纯文本分段，不要使用 Markdown。
 7. 如果提供了补充信息（毕业信息、每周可出勤天数、预计实习时长、最早入职时间），请按提供的形式自然融入正文（如「2028届」或「2024级」、「每周可出勤5天」、「可实习3个月」）。
-8. 只输出 JSON：{"body": "邮件正文"}`
+8. 只输出一个 JSON 对象：{"body": "邮件正文"}。不要输出任何解释、思考过程、提示词、Markdown 或代码块；JSON 字符串内用转义换行符，不要输出未转义的换行。`
 
 const SYSTEM_REDACTED =
   SYSTEM +
@@ -48,7 +48,7 @@ ${chineseResume(resumeText)}
 岗位 JD：
 ${jd}
 ${extraText}
-请输出 JSON：{"body":"邮件正文"}`
+请只输出一个 JSON 对象：{"body":"邮件正文"}；不要输出任何解释、思考过程、提示词或 Markdown。`
 }
 
 function buildRedactedResume(resume) {
@@ -100,20 +100,79 @@ ${buildRedactedResume(resume)}
 岗位 JD：
 ${String(jd).replace(EMAIL_RE, '[邮箱]')}
 ${extraText}
-请输出 JSON：{"body":"邮件正文"}`
+请只输出一个 JSON 对象：{"body":"邮件正文"}；不要输出任何解释、思考过程、提示词或 Markdown。`
 }
 
-function parseBody(content) {
-  let parsed
+function unescapeJsonString(raw) {
   try {
-    parsed = JSON.parse(content)
+    return JSON.parse('"' + raw + '"')
   } catch {
-    parsed = { body: content }
+    return raw.replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\\\/g, '\\')
   }
-  return String(parsed.body || '')
-    .replace(/^```[a-zA-Z]*\n?/, '')
-    .replace(/```$/, '')
-    .trim()
+}
+
+function collectBodyCandidates(text) {
+  const out = []
+  let start = text.indexOf('{')
+  while (start !== -1) {
+    let depth = 0
+    let inStr = false
+    let esc = false
+    for (let i = start; i < text.length; i++) {
+      const ch = text[i]
+      if (inStr) {
+        if (esc) esc = false
+        else if (ch === '\\') esc = true
+        else if (ch === '"') inStr = false
+      } else if (ch === '"') {
+        inStr = true
+      } else if (ch === '{') {
+        depth++
+      } else if (ch === '}') {
+        depth--
+        if (depth === 0) {
+          const candidate = text.slice(start, i + 1)
+          try {
+            const obj = JSON.parse(candidate)
+            if (obj && typeof obj.body === 'string') out.push(obj.body)
+          } catch {}
+          break
+        }
+      }
+    }
+    start = text.indexOf('{', start + 1)
+  }
+
+  const re = /"body"\s*:\s*"((?:\\.|[^"\\])*)"/g
+  let m
+  while ((m = re.exec(text))) {
+    const body = unescapeJsonString(m[1])
+    if (body) out.push(body)
+  }
+
+  return Array.from(new Set(out.map((s) => s.trim()).filter(Boolean)))
+}
+
+export function parseBody(content) {
+  let text = String(content || '').trim()
+  text = text.replace(/^```[a-zA-Z]*\s*/, '').replace(/```$/, '').trim()
+
+  const candidates = collectBodyCandidates(text)
+    .filter((s) => s && s !== '邮件正文')
+    .sort((a, b) => b.length - a.length)
+
+  if (candidates.length) return candidates[0]
+
+  // 没有可用的 JSON body 时，拒绝把提示词/思考过程当正文
+  if (
+    /"body"\s*:|We need|450-600|2 body paragraphs|JSON only|Requirement|Compose around|请输出 JSON|只输出 JSON|写作要求/i.test(
+      text,
+    )
+  ) {
+    return ''
+  }
+
+  return text
 }
 
 function deRedact(text, resume) {
