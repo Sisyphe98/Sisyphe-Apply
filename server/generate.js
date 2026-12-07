@@ -372,11 +372,38 @@ function extractFormat(text, kind) {
   ])
 }
 
+function fallbackSubject(position, resume, extra) {
+  const e = extra || {}
+  const att = normalizeAttendance(e.attendanceDays)
+  const dur = normalizeDuration(e.internshipDuration)
+  const cls = e.graduationClass || toClass(e.graduationYear)
+  const parts = [
+    position && position !== '该岗位' ? position : '',
+    resume.name || '',
+    resume.school || '',
+    cls,
+    att ? `每周可出勤${att}` : '',
+    dur ? `实习时长${dur}` : '',
+  ]
+    .map((s) => String(s || '').trim())
+    .filter(Boolean)
+  return parts.length ? parts.join('+') : `应聘${position || '岗位'}`
+}
+
+function fallbackAttachmentBase(resume, extra) {
+  const e = extra || {}
+  const cls = e.graduationClass || toClass(e.graduationYear)
+  const parts = [resume.name || '', resume.school || '', cls]
+    .map((s) => String(s || '').trim())
+    .filter(Boolean)
+  return parts.length ? parts.join('+') : '简历'
+}
+
 export function buildSubject(jd, resume, position, extra) {
   const text = String(jd)
   const fmt = extractFormat(text, 'subject')
   if (!fmt) {
-    return `应聘${position}-${resume.name}${resume.school ? '-' + resume.school : ''}`
+    return fallbackSubject(position, resume, extra)
   }
 
   let out = fmt
@@ -385,7 +412,7 @@ export function buildSubject(jd, resume, position, extra) {
   out = out.replace(/[，,。；;\s]*(?:格式|要求)$/g, '').trim()
   out = fillTokens(out, resume, position, extra).trim()
   out = cleanSeparators(out)
-  return out || `应聘${position}-${resume.name}`
+  return out || fallbackSubject(position, resume, extra)
 }
 
 export function buildCoverLetter({ resume, jd, extra }) {
@@ -438,7 +465,7 @@ export function buildCoverLetter({ resume, jd, extra }) {
     .join('，')
   const availabilityText = availability ? `时间安排上，${availability}。` : ''
 
-  const subject = `应聘${position}-${name}${school ? '-' + school : ''}`
+  const subject = fallbackSubject(position, resume, e)
 
   const body = `尊敬的招聘负责人：
 
@@ -466,7 +493,14 @@ ${new Date().toLocaleDateString('zh-CN')}`
 export function buildAttachmentName(jd, resume, position, extra) {
   const text = String(jd)
   const fmt = extractFormat(text, 'attachment')
-  if (!fmt) return '简历.pdf'
+  if (!fmt) {
+    const base = fallbackAttachmentBase(resume, extra)
+      .replace(/[（）()【】\[\]<>《》「」『』“”"']/g, '')
+      .replace(/[\\/:*?"|]/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim()
+    return base + '.pdf'
+  }
 
   let out = fmt
   out = out.replace(/[「」『』“”"']/g, '')
