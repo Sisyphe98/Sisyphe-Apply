@@ -66,6 +66,16 @@ Sisyphe Apply 把固定流程自动化，但**保留最后一道人工闸门**�
 
 > Windows 首次运行若提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”（exe 未做代码签名，属正常提示）。
 
+### 创建桌面快捷方式（Windows）
+
+双击 `scripts\create-desktop-shortcut.bat`，会在桌面创建 `Sisyphe Apply` 快捷方式，图标使用 `assets\Sisyphe-Apply.ico`。
+
+快捷方式指向 `start-fast.bat`：已构建过前端时直接启动服务，不会重复 `npm install` / `build`。
+
+> 如果桌面图标没刷新，注销重登一次；Windows 图标缓存较顽固。
+
+> 想重新生成图标：`python scripts/build-app-icon.py`（需 Pillow + numpy）。
+
 ### 方式一：Windows 一键启动
 
 1. 安装 [Node.js](https://nodejs.org/)（≥ 20）
