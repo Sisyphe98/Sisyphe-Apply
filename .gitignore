@@ -7,3 +7,6 @@ data/uploads/
 .env
 .DS_Store
 *.log
+
+# local cache-busting icon copy
+assets/Sisyphe-Apply-v2.ico
