@@ -5,6 +5,31 @@ const require = createRequire(import.meta.url)
 const nodemailer = require('nodemailer')
 const { ImapFlow } = require('imapflow')
 
+function bodyToHtml(body) {
+  const escape = (s) =>
+    String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+
+  const normalized = String(body || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+  const paragraphs = normalized
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+
+  const html = paragraphs
+    .map(
+      (p) =>
+        `<p style="margin:0 0 14px;line-height:1.8;">${escape(p).replace(/\n/g, '<br>')}</p>`,
+    )
+    .join('')
+
+  return `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1.8;color:#222;">${html}</div></body></html>`
+}
+
 export async function buildMime({ from, to, cc, subject, body, attachment }) {
   const transporter = nodemailer.createTransport({
     streamTransport: true,
@@ -18,6 +43,7 @@ export async function buildMime({ from, to, cc, subject, body, attachment }) {
     cc: cc || undefined,
     subject,
     text: body,
+    html: bodyToHtml(body),
     attachments: attachment
       ? [
           {

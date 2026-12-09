@@ -187,6 +187,63 @@ export function extractResume(text) {
   }
 }
 
+const ROLE_PATTERNS = [
+  /产品经理实习生|产品运营实习生|产品实习生|产品助理|产品策划|产品经理|产品运营|产品岗|产品/,
+  /数据分析实习生|数据运营实习生|数据分析|数据运营/,
+  /运营实习生|内容运营|用户运营|活动运营|新媒体运营|运营/,
+  /市场营销实习生|市场实习生|市场营销|市场/,
+  /战略分析实习生|战略分析|商业分析实习生|商业分析/,
+  /行业研究实习生|研究实习生|行业研究/,
+  /交互设计实习生|视觉设计实习生|设计实习生|交互设计|视觉设计/,
+  /前端开发|后端开发|算法|测试|开发实习生/,
+]
+
+function matchRole(s) {
+  for (const re of ROLE_PATTERNS) {
+    const m = String(s).match(re)
+    if (m) return m[0]
+  }
+  return ''
+}
+
+function cleanPosition(s) {
+  return String(s)
+    .replace(/[「」『』【】\[\]（）()]/g, '')
+    .replace(/^(急招|诚招|招聘|招募|岗位名称|职位名称|岗位|职位)[：:\s]*/, '')
+    .replace(/[，,。；;].*$/, '')
+    .trim()
+}
+
+function extractPosition(text) {
+  const lines = linesOf(text)
+
+  // 标题优先：JD 前 5 行里找岗位关键词，避免正文里的「运营」抢占
+  for (const line of lines.slice(0, 5)) {
+    const role = matchRole(line)
+    if (role) return cleanPosition(role)
+  }
+
+  // 显式「招聘/岗位/职位：」行
+  const labelRe = /(?:招聘|招募|岗位|职位|岗位名称|职位名称)[：:\s]*([^\n，,。；;]{2,30})/g
+  let m
+  while ((m = labelRe.exec(text))) {
+    const candidate = m[1].trim()
+    if (/职责|要求|描述|内容|地点|薪资|待遇|邮箱|时间/.test(candidate)) continue
+    const role = matchRole(candidate)
+    if (role) return cleanPosition(role)
+    if (/实习生|经理|运营|分析|设计|开发|研究|市场/.test(candidate)) {
+      return cleanPosition(candidate)
+    }
+  }
+
+  // 兜底：只看前 10 行，不再全篇扫，避免把正文里的「运营」当岗位
+  for (const line of lines.slice(0, 10)) {
+    const role = matchRole(line)
+    if (role) return cleanPosition(role)
+  }
+  return ''
+}
+
 export function extractJd(jd) {
   const text = String(jd)
   const emails = (text.match(EMAIL_RE) || []).map((e) => e.trim())
@@ -196,11 +253,7 @@ export function extractJd(jd) {
   const ccMatch = text.match(/(?:抄送|cc|CC)[：:\s]*([^\n。；;]+)/)
   const cc = ccMatch ? (ccMatch[1].match(EMAIL_RE) || []).join(', ') : ''
 
-  let position = ''
-  const m = text.match(/(?:招聘|招募|岗位|职位)[：:\s]*([^\n，,。；;]{2,30})/)
-  if (m) position = m[1].trim()
-  if (!position) position = ROLE_WORDS.find((w) => text.includes(w)) || ''
-  if (!position) position = '该岗位'
+  const position = extractPosition(text) || '该岗位'
 
   const company =
     (text.match(/([\u4e00-\u9fa5]{2,20}(?:有限公司|公司|集团|科技|网络|信息))/) || [])[1] || ''
