@@ -1,0 +1,16 @@
+Sisyphe Apply Windows 安装说明
+
+1. 解压整个文件夹（不要只拖出 install.bat）
+2. 双击 install.bat
+3. 安装到：%LOCALAPPDATA%\Sisyphe Apply
+4. 桌面和开始菜单会出现 Sisyphe Apply 快捷方式
+5. 默认设置登录自启，后台隐藏运行；关闭终端不会停止
+
+使用：
+- 双击桌面 Sisyphe Apply 打开（服务没起会自动拉起并等待就绪）
+- 停止后台服务：运行安装目录下的 stop-app.bat
+
+卸载：
+- 运行安装目录下的 uninstall.bat
+- 或在 Windows 设置 → 应用 → 已安装的应用 中卸载
+- 你的 data 目录默认保留，需要彻底删除时手动删除安装目录

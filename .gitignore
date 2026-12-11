@@ -12,3 +12,7 @@ data/stop.flag
 
 # local cache-busting icon copy
 assets/Sisyphe-Apply-v2.ico
+
+# installer build artifacts
+installer-zip/
+dist-installer/

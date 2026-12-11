@@ -49,6 +49,19 @@ Sisyphe Apply 把固定流程自动化，但**保留最后一道人工闸门**�
 
 ## 快速开始
 
+### Windows 安装包（推荐给普通用户）
+
+下载 [Sisyphe-Apply-Windows-Setup-0.1.0.zip](https://github.com/Sisyphe98/Sisyphe-Apply/releases/download/v0.1.0/Sisyphe-Apply-Windows-Setup-0.1.0.zip)，解压后双击 `install.bat`。
+
+会自动：
+- 安装到 `%LOCALAPPDATA%\Sisyphe Apply`
+- 创建桌面 / 开始菜单快捷方式
+- 设置登录自启（后台隐藏运行，无控制台）
+- Node 崩溃后看门狗 3 秒自动重启
+- 注册卸载入口（安装目录 `uninstall.bat`，或 Windows 设置 → 应用）
+
+> 如果系统不允许注册任务计划，会自动回退到「启动」文件夹自启，同样不需要管理员权限。
+
 ### 方式零：Windows / macOS 便携版（免安装 Node.js）
 
 **Windows**  
