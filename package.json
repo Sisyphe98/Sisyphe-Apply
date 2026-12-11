@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Sisyphe Apply — 本地优先的 AI 求职投递助手",
+  "description": "Sisyphe Apply 海投邮件助手 — 面向邮箱渠道海投的投递提效工具",
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,magenta \"vite\" \"node --watch server/index.js\"",
     "dev:client": "vite",
