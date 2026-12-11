@@ -4,6 +4,8 @@ dist/
 ui-*.png
 data/config.json
 data/uploads/
+data/*.log
+data/stop.flag
 .env
 .DS_Store
 *.log

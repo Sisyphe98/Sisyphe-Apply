@@ -70,11 +70,22 @@ Sisyphe Apply 把固定流程自动化，但**保留最后一道人工闸门**�
 
 双击 `scripts\create-desktop-shortcut.bat`，会在桌面创建 `Sisyphe Apply` 快捷方式，图标使用 `assets\Sisyphe-Apply.ico`。
 
-快捷方式指向 `start-fast.bat`：已构建过前端时直接启动服务，不会重复 `npm install` / `build`。
+快捷方式指向 `open-app.bat`：服务没起时自动拉起，等端口就绪再打开浏览器。
 
 > 如果桌面图标没刷新，注销重登一次；Windows 图标缓存较顽固。
 
 > 想重新生成图标：`python scripts/build-app-icon.py`（需 Pillow + numpy）。
+
+### Windows 稳定启动（登录自启，可选）
+
+无需管理员权限：
+
+- `scripts\install-autostart.ps1`：优先注册任务计划（崩溃自动重启）；无权限时自动回退到「启动」文件夹，登录后隐藏启动服务。
+- `open-app.bat`：桌面快捷方式入口；服务没起时自动拉起，等端口就绪再开浏览器。
+- `stop-app.bat`：停止后台服务。
+- `scripts\uninstall-autostart.ps1`：移除自启。
+
+服务在后台运行，无控制台窗口；日志在 `data\server.log`。Node 崩溃后 `run-server.bat` 会在 3 秒后自动重启（最多 30 次）。
 
 ### 方式一：Windows 一键启动
 

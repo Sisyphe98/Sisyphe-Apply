@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 # 仓库根目录（scripts 的上一级）
 $root = Split-Path -Parent $PSScriptRoot
-$target = Join-Path $root 'start-fast.bat'
+$target = Join-Path $root 'open-app.bat'
 $icon = Join-Path $root 'assets\Sisyphe-Apply.ico'
 
 if (-not (Test-Path $target)) { throw "找不到 start-fast.bat：$target" }
